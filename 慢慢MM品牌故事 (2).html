@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>慢慢 MM — 品牌故事</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Ma+Shan+Zheng&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap');
+
+:root {
+  --moss:    #3d5a3e;
+  --sage:    #6b8f71;
+  --mint:    #a8c5a0;
+  --cream:   #f5f0e8;
+  --warm:    #ede4d0;
+  --parchment: #faf6ee;
+  --ink:     #1e2e1f;
+  --gold:    #c9a84c;
+  --honey:   #e8c96d;
+  --terracotta: #c4704e;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--parchment);
+  font-family: 'Noto Serif TC', serif;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── HERO SECTION ── */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(170deg, #e8f0e2 0%, #d4e6c8 35%, #c2d8b5 65%, #a8c99a 100%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 60px 40px 80px;
+}
+
+/* Organic bg blobs */
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(255,255,255,0.35) 0%, transparent 70%);
+  top: -200px; right: -200px;
+  border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(61,90,62,0.12) 0%, transparent 70%);
+  bottom: -100px; left: -100px;
+  border-radius: 50%;
+}
+
+/* Floating particles */
+.particles { position: absolute; inset: 0; pointer-events: none; }
+.p {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-20px) rotate(360deg); opacity: 0; }
+}
+
+/* Brand name */
+.brand-hero {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  margin-bottom: 50px;
+}
+.brand-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: 8px;
+  color: var(--sage);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.brand-zh {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 88px;
+  color: var(--moss);
+  line-height: 1;
+  text-shadow:
+    3px 3px 0 rgba(168,197,160,0.6),
+    6px 6px 0 rgba(107,143,113,0.2),
+    0 20px 60px rgba(61,90,62,0.15);
+  letter-spacing: 8px;
+  animation: title-in 1.2s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes title-in {
+  from { opacity: 0; transform: translateY(40px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.brand-tagline {
+  font-size: 14px;
+  color: var(--sage);
+  letter-spacing: 5px;
+  margin-top: 12px;
+  font-weight: 300;
+  animation: fade-in 1.5s ease 0.4s both;
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── 3D CARTOON MAIN VISUAL ── */
+.visual-stage {
+  position: relative;
+  width: 520px;
+  height: 460px;
+  z-index: 10;
+  animation: fade-in 1.2s ease 0.6s both;
+}
+
+/* Ground shadow */
+.ground-shadow {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 340px;
+  height: 30px;
+  background: radial-gradient(ellipse, rgba(61,90,62,0.25) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+/* Main jar / bottle */
+.jar {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 220px;
+}
+.jar-body {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 190px;
+  background: linear-gradient(135deg,
+    rgba(255,255,255,0.95) 0%,
+    rgba(232,245,228,0.9) 30%,
+    rgba(200,225,195,0.85) 60%,
+    rgba(168,197,160,0.8) 100%
+  );
+  border-radius: 20px 20px 35px 35px;
+  box-shadow:
+    inset -25px 0 40px rgba(255,255,255,0.7),
+    inset 8px 0 20px rgba(61,90,62,0.08),
+    0 20px 50px rgba(61,90,62,0.25),
+    0 0 0 2.5px rgba(107,143,113,0.5);
+  overflow: hidden;
+  position: relative;
+}
+/* Shine streak */
+.jar-body::before {
+  content: '';
+  position: absolute;
+  top: 10px; left: 18px;
+  width: 18px;
+  height: 60%;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.9), transparent);
+  border-radius: 10px;
+  transform: rotate(-8deg);
+}
+/* Label on jar */
+.jar-label {
+  position: absolute;
+  bottom: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95px;
+  background: linear-gradient(135deg, #faf6ee, #f0e8d0);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1), 0 0 0 1px rgba(201,168,76,0.4);
+  border: 1.5px solid rgba(201,168,76,0.5);
+}
+.label-zh {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 20px;
+  color: var(--moss);
+  letter-spacing: 3px;
+  line-height: 1.2;
+}
+.label-herbs {
+  font-size: 9px;
+  color: var(--sage);
+  letter-spacing: 1px;
+  margin-top: 4px;
+  font-weight: 300;
+}
+/* Tea liquid in jar */
+.jar-liquid {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(220,175,90,0.6) 0%, rgba(190,145,65,0.75) 100%);
+  border-radius: 0 0 33px 33px;
+  overflow: hidden;
+}
+.jar-liquid::after {
+  content: '';
+  position: absolute;
+  top: -8px; left: -30%;
+  width: 160%;
+  height: 18px;
+  background: rgba(240,200,120,0.5);
+  border-radius: 50%;
+  animation: liquid-wave 4s ease-in-out infinite;
+}
+@keyframes liquid-wave {
+  0%, 100% { transform: translateX(0) scaleY(1); }
+  50% { transform: translateX(15%) scaleY(1.3); }
+}
+
+/* Jar lid */
+.jar-lid {
+  position: absolute;
+  bottom: 185px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 28px;
+  background: linear-gradient(180deg, #f0e8d0, #e0d0a8);
+  border-radius: 8px 8px 4px 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12), 0 0 0 2px rgba(201,168,76,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.jar-lid-knob {
+  width: 28px;
+  height: 14px;
+  background: linear-gradient(180deg, #e8c96d, #c9a84c);
+  border-radius: 6px 6px 0 0;
+  position: absolute;
+  top: -12px;
+  box-shadow: 0 -2px 6px rgba(0,0,0,0.1);
+}
+
+/* Floating herbs around jar */
+.herb-float {
+  position: absolute;
+  animation: herb-drift ease-in-out infinite;
+  filter: drop-shadow(3px 6px 10px rgba(0,0,0,0.2));
+  font-size: 36px;
+  z-index: 20;
+}
+@keyframes herb-drift {
+  0%, 100% { transform: translateY(0) rotate(var(--r0, 0deg)); }
+  50% { transform: translateY(-16px) rotate(var(--r1, 10deg)); }
+}
+
+/* Sticker badge */
+.sticker {
+  position: absolute;
+  background: linear-gradient(135deg, var(--gold), var(--honey));
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(201,168,76,0.4), 0 0 0 3px rgba(255,255,255,0.8);
+  animation: sticker-spin 8s linear infinite;
+  font-size: 10px;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+  line-height: 1.4;
+}
+@keyframes sticker-spin {
+  0%, 100% { transform: rotate(-5deg) scale(1); }
+  50% { transform: rotate(5deg) scale(1.05); }
+}
+
+/* Small cups */
+.mini-cup {
+  position: absolute;
+  width: 70px;
+  height: 80px;
+  z-index: 5;
+}
+.mini-cup-body {
+  width: 58px;
+  height: 64px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(220,240,215,0.8));
+  clip-path: polygon(8% 0%, 92% 0%, 100% 100%, 0% 100%);
+  border-radius: 0 0 16px 16px;
+  margin: 0 auto;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12), 0 0 0 2px rgba(107,143,113,0.4);
+  overflow: hidden;
+  position: relative;
+}
+.mini-cup-liquid {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 55%;
+  background: linear-gradient(180deg, rgba(210,165,80,0.6), rgba(185,135,55,0.75));
+  border-radius: 0 0 14px 14px;
+}
+.mini-cup-rim {
+  width: 64px;
+  height: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(220,240,215,0.7));
+  border-radius: 50%;
+  margin: -6px auto 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08), 0 0 0 1.5px rgba(107,143,113,0.4);
+}
+.mini-steam {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+.mini-steam span {
+  display: block;
+  width: 3px;
+  height: 18px;
+  background: linear-gradient(to top, rgba(168,197,160,0.8), transparent);
+  border-radius: 3px;
+  animation: mini-steam-rise 2s ease-in-out infinite;
+}
+.mini-steam span:nth-child(2) { animation-delay: 0.5s; height: 24px; }
+@keyframes mini-steam-rise {
+  0% { transform: translateY(0) scaleX(1); opacity: 0.8; }
+  100% { transform: translateY(-12px) scaleX(0.5); opacity: 0; }
+}
+
+/* ── BRAND STORY SECTION ── */
+.story-section {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 80px 40px;
+  position: relative;
+}
+
+.section-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 6px;
+  color: var(--gold);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.section-label::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.story-heading {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 52px;
+  color: var(--moss);
+  line-height: 1.1;
+  margin-bottom: 40px;
+  text-shadow: 2px 2px 0 rgba(168,197,160,0.4);
+}
+
+.story-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.story-text p {
+  font-size: 16px;
+  line-height: 2;
+  color: #2d3a2e;
+  margin-bottom: 24px;
+  font-weight: 300;
+}
+.story-text p strong {
+  color: var(--moss);
+  font-weight: 600;
+}
+
+/* Pull quote */
+.pull-quote {
+  background: linear-gradient(135deg, rgba(61,90,62,0.05), rgba(168,197,160,0.1));
+  border-left: 4px solid var(--sage);
+  padding: 28px 28px 28px 32px;
+  border-radius: 0 16px 16px 0;
+  margin: 32px 0;
+}
+.pull-quote p {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 22px !important;
+  line-height: 1.8 !important;
+  color: var(--moss) !important;
+  margin: 0 !important;
+}
+
+/* Values grid */
+.values-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.value-card {
+  background: linear-gradient(135deg, #fff, var(--warm));
+  border-radius: 18px;
+  padding: 22px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  box-shadow: 0 4px 20px rgba(61,90,62,0.08), 0 0 0 1px rgba(168,197,160,0.3);
+  position: relative;
+  overflow: hidden;
+}
+.value-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 80px; height: 80px;
+  background: radial-gradient(circle, rgba(168,197,160,0.2), transparent);
+  border-radius: 0 18px 0 80px;
+}
+.value-icon { font-size: 32px; flex-shrink: 0; }
+.value-content {}
+.value-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--moss);
+  margin-bottom: 4px;
+  letter-spacing: 1px;
+}
+.value-desc {
+  font-size: 13px;
+  color: var(--sage);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ── PHILOSOPHY STRIP ── */
+.philosophy {
+  background: linear-gradient(135deg, var(--moss), #2a4a2b);
+  padding: 70px 60px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.philosophy::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.philosophy-inner { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; }
+.philosophy-zh {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 42px;
+  color: #d8f3dc;
+  margin-bottom: 20px;
+  line-height: 1.5;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.philosophy-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: rgba(216,243,220,0.6);
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+}
+.philosophy-body {
+  font-size: 15px;
+  color: rgba(216,243,220,0.8);
+  line-height: 2;
+  font-weight: 300;
+}
+
+/* ── HERBS SHOWCASE ── */
+.herbs-section {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 80px 40px;
+}
+.herbs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+.herb-card {
+  background: linear-gradient(160deg, var(--parchment), var(--cream));
+  border-radius: 24px;
+  padding: 32px 24px 28px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(61,90,62,0.08), 0 0 0 1px rgba(168,197,160,0.25);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.herb-card::after {
+  content: '';
+  position: absolute;
+  bottom: -30px; right: -30px;
+  width: 100px; height: 100px;
+  background: radial-gradient(circle, rgba(168,197,160,0.15), transparent);
+  border-radius: 50%;
+}
+.herb-card-emoji { font-size: 52px; margin-bottom: 16px; display: block; }
+.herb-card-zh {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 24px;
+  color: var(--moss);
+  margin-bottom: 4px;
+}
+.herb-card-en {
+  font-size: 11px;
+  color: var(--sage);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.herb-card-line {
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(to right, var(--sage), var(--mint));
+  border-radius: 1px;
+  margin: 0 auto 14px;
+}
+.herb-card-desc {
+  font-size: 13px;
+  color: #4a5c4b;
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+/* ── PROMISE SECTION ── */
+.promise {
+  background: linear-gradient(170deg, var(--warm) 0%, var(--cream) 100%);
+  padding: 80px 60px;
+  text-align: center;
+  position: relative;
+}
+.promise-inner { max-width: 660px; margin: 0 auto; }
+.promise-body {
+  font-size: 17px;
+  line-height: 2.2;
+  color: #2d3a2e;
+  font-weight: 300;
+  margin-top: 32px;
+}
+.promise-sig {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 36px;
+  color: var(--moss);
+  margin-top: 48px;
+  letter-spacing: 6px;
+}
+.promise-sig-sub {
+  font-size: 12px;
+  color: var(--sage);
+  letter-spacing: 4px;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.5);
+  padding: 32px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+footer .foot-brand {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 28px;
+  color: rgba(168,197,160,0.8);
+  letter-spacing: 6px;
+}
+
+/* ════════════════════════════════════
+   MOBILE RESPONSIVE — max-width: 768px
+   手機版型（電腦瀏覽器不受影響）
+   ════════════════════════════════════ */
+@media (max-width: 768px) {
+
+  /* ── Hero ── */
+  .hero {
+    min-height: auto;
+    padding: 48px 20px 56px;
+  }
+  .brand-en {
+    font-size: 11px;
+    letter-spacing: 4px;
+  }
+  .brand-zh {
+    font-size: 56px;
+    letter-spacing: 4px;
+  }
+  .brand-tagline {
+    font-size: 12px;
+    letter-spacing: 3px;
+  }
+  .brand-hero {
+    margin-bottom: 32px;
+  }
+
+  /* 3D visual stage — shrink and center */
+  .visual-stage {
+    width: 300px;
+    height: 300px;
+  }
+  .jar-body {
+    width: 100px;
+    height: 150px;
+    border-radius: 14px 14px 26px 26px;
+  }
+  .jar-lid {
+    width: 92px;
+    height: 22px;
+    bottom: 146px;
+  }
+  .jar-lid-knob {
+    width: 22px;
+    height: 11px;
+    top: -9px;
+  }
+  .jar-label {
+    width: 76px;
+    bottom: 42px;
+    padding: 7px 6px;
+  }
+  .label-zh { font-size: 15px; }
+  .label-herbs { font-size: 7px; }
+  .jar-liquid { height: 48%; }
+  .jar { width: 120px; height: 172px; bottom: 22px; }
+  .jar-handle { display: none; }
+
+  .mini-cup { display: none; }
+
+  .herb-float { font-size: 26px; }
+  .herb-float:nth-child(3),
+  .herb-float:nth-child(4) { display: none; }
+
+  .sticker {
+    width: 68px !important;
+    height: 68px !important;
+    font-size: 8px !important;
+    right: 4px !important;
+  }
+  .sticker > div:first-child { font-size: 14px !important; }
+
+  .ground-shadow { width: 220px; }
+
+  /* ── Section label & headings ── */
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+  }
+  .story-heading {
+    font-size: 36px;
+    margin-bottom: 28px;
+  }
+
+  /* ── Brand story ── */
+  .story-section {
+    padding: 52px 20px;
+  }
+  .story-body {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .story-text p {
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+  }
+  .pull-quote {
+    padding: 20px 18px 20px 22px;
+    margin: 22px 0;
+  }
+  .pull-quote p {
+    font-size: 18px !important;
+    line-height: 1.7 !important;
+  }
+  .value-card {
+    padding: 16px 18px;
+  }
+  .value-icon { font-size: 26px; }
+  .value-title { font-size: 14px; }
+  .value-desc { font-size: 12px; }
+
+  /* ── Philosophy ── */
+  .philosophy {
+    padding: 48px 24px;
+  }
+  .philosophy-zh {
+    font-size: 28px;
+    margin-bottom: 14px;
+  }
+  .philosophy-en {
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+  .philosophy-body {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  /* ── Herbs showcase ── */
+  .herbs-section {
+    padding: 52px 20px;
+  }
+  .herbs-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .herb-card {
+    padding: 22px 14px 18px;
+    border-radius: 18px;
+  }
+  .herb-card-emoji { font-size: 36px; margin-bottom: 10px; }
+  .herb-card-zh { font-size: 18px; }
+  .herb-card-en { font-size: 9px; margin-bottom: 10px; }
+  .herb-card-desc { font-size: 12px; line-height: 1.65; }
+
+  /* ── Products section ── */
+  .products-section {
+    padding: 52px 0 64px;
+  }
+  .products-inner {
+    padding: 0 16px;
+  }
+  .products-inner > p {
+    font-size: 13px !important;
+    line-height: 1.8 !important;
+  }
+  .prd-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .prd-visual {
+    height: 120px;
+  }
+  .prd-emoji-main { font-size: 44px; }
+  .prd-emoji-side { font-size: 20px; }
+  .prd-steam span { height: 18px !important; }
+  .prd-num {
+    width: 24px; height: 24px;
+    font-size: 10px;
+    top: 10px; left: 10px;
+  }
+  .prd-src-badge {
+    font-size: 7.5px;
+    padding: 3px 6px;
+    border-radius: 6px;
+  }
+  .prd-body {
+    padding: 14px 14px 16px;
+  }
+  .prd-name {
+    font-size: 20px;
+    margin-bottom: 1px;
+  }
+  .prd-name-en {
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .prd-divider {
+    width: 28px;
+    margin-bottom: 10px;
+  }
+  .prd-ingr { gap: 4px; margin-bottom: 10px; }
+  .ingr-pill {
+    font-size: 9px;
+    padding: 2px 7px;
+  }
+  .prd-benefits { gap: 4px; margin-bottom: 10px; }
+  .prd-ben { font-size: 11px; line-height: 1.5; gap: 5px; }
+  .prd-ben-dot { width: 4px; height: 4px; margin-top: 5px; }
+  .prd-brew {
+    font-size: 10.5px;
+    line-height: 1.55;
+    padding: 8px 10px;
+  }
+  .prd-meta { gap: 4px; margin-bottom: 8px; }
+  .prd-meta-chip { font-size: 9px; padding: 2px 6px; }
+
+  /* Universal brew note */
+  .products-inner > div:last-child {
+    padding: 20px 20px !important;
+    border-radius: 14px !important;
+    gap: 12px !important;
+  }
+  .products-inner > div:last-child span:first-child {
+    font-size: 22px !important;
+  }
+  .products-inner > div:last-child > div > div:first-child {
+    font-size: 10px !important;
+  }
+  .products-inner > div:last-child > div > div:last-child {
+    font-size: 12px !important;
+    line-height: 1.75 !important;
+  }
+
+  /* ── Promise ── */
+  .promise {
+    padding: 52px 24px;
+  }
+  .promise-body {
+    font-size: 15px;
+    line-height: 2;
+    margin-top: 22px;
+  }
+  .promise-sig {
+    font-size: 28px;
+    margin-top: 36px;
+    letter-spacing: 4px;
+  }
+  .promise-sig-sub {
+    font-size: 11px;
+    letter-spacing: 3px;
+  }
+
+  /* ── Footer ── */
+  footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    padding: 28px 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  footer .foot-brand {
+    font-size: 22px;
+    letter-spacing: 4px;
+  }
+}
+
+/* ── Extra small phones (375px and below) ── */
+@media (max-width: 400px) {
+  .brand-zh { font-size: 46px; }
+  .prd-grid { grid-template-columns: 1fr; }
+  .herbs-grid { grid-template-columns: 1fr; }
+  .prd-card { max-width: 360px; margin: 0 auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════ -->
+<!--  HERO                                          -->
+<!-- ════════════════════════════════════════════════ -->
+<section class="hero">
+  <!-- Floating particles -->
+  <div class="particles">
+    <div class="p" style="width:6px;height:6px;left:10%;animation-duration:12s;animation-delay:0s;"></div>
+    <div class="p" style="width:4px;height:4px;left:25%;animation-duration:15s;animation-delay:3s;"></div>
+    <div class="p" style="width:8px;height:8px;left:55%;animation-duration:10s;animation-delay:1s;"></div>
+    <div class="p" style="width:5px;height:5px;left:75%;animation-duration:13s;animation-delay:5s;"></div>
+    <div class="p" style="width:3px;height:3px;left:88%;animation-duration:11s;animation-delay:2s;"></div>
+    <div class="p" style="width:7px;height:7px;left:40%;animation-duration:14s;animation-delay:7s;"></div>
+  </div>
+
+  <!-- Brand name -->
+  <div class="brand-hero">
+    <div class="brand-en">Slow · Gentle · Heal</div>
+    <div class="brand-zh">慢慢 MM</div>
+    <div class="brand-tagline">草本療癒茶 · 醫療靈媒系列</div>
+  </div>
+
+  <!-- 3D Cartoon Visual -->
+  <div class="visual-stage">
+
+    <!-- Sticker badge top-right -->
+    <div class="sticker" style="width:90px;height:90px;top:0px;right:20px;font-size:10px;animation-delay:0s;">
+      <div style="font-size:18px;">🌿</div>
+      <div>醫療靈媒</div>
+      <div>推薦食譜</div>
+    </div>
+
+    <!-- Floating herbs -->
+    <div class="herb-float" style="top:30px;left:10px;--r0:-25deg;--r1:-10deg;animation-duration:4s;animation-delay:0s;">🌿</div>
+    <div class="herb-float" style="top:60px;left:60px;--r0:10deg;--r1:25deg;animation-duration:5s;animation-delay:1s;font-size:28px;">🍋</div>
+    <div class="herb-float" style="top:20px;right:120px;--r0:15deg;--r1:-5deg;animation-duration:4.5s;animation-delay:0.5s;font-size:30px;">🌱</div>
+    <div class="herb-float" style="bottom:100px;left:20px;--r0:-15deg;--r1:0deg;animation-duration:5.5s;animation-delay:2s;font-size:32px;">🍃</div>
+    <div class="herb-float" style="bottom:80px;right:30px;--r0:20deg;--r1:5deg;animation-duration:4s;animation-delay:1.5s;font-size:26px;">🌾</div>
+    <div class="herb-float" style="top:150px;left:0px;--r0:-30deg;--r1:-15deg;animation-duration:6s;animation-delay:0.8s;font-size:22px;">🍯</div>
+
+    <!-- Mini cup LEFT -->
+    <div class="mini-cup" style="left:30px;bottom:60px;">
+      <div class="mini-steam">
+        <span></span><span></span>
+      </div>
+      <div class="mini-cup-rim"></div>
+      <div class="mini-cup-body">
+        <div class="mini-cup-liquid"></div>
+      </div>
+    </div>
+
+    <!-- Mini cup RIGHT -->
+    <div class="mini-cup" style="right:25px;bottom:55px;">
+      <div class="mini-steam">
+        <span></span><span></span>
+      </div>
+      <div class="mini-cup-rim"></div>
+      <div class="mini-cup-body">
+        <div class="mini-cup-liquid"></div>
+      </div>
+    </div>
+
+    <!-- MAIN JAR -->
+    <div class="jar">
+      <div class="jar-lid">
+        <div class="jar-lid-knob"></div>
+        <span style="font-size:10px;color:var(--moss);letter-spacing:2px;font-weight:600;">慢慢 MM</span>
+      </div>
+      <div class="jar-body">
+        <div class="jar-liquid">
+          <div style="position:absolute;top:8px;left:20%;font-size:12px;animation:drift-leaf 4s ease-in-out infinite;">🌿</div>
+          <div style="position:absolute;top:15px;right:22%;font-size:10px;animation:drift-leaf 5s ease-in-out 1s infinite;">🍃</div>
+        </div>
+        <div class="jar-label">
+          <div class="label-zh">三香茶</div>
+          <div class="label-herbs">百里香 茴香 香蜂草</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ground-shadow"></div>
+  </div>
+</section>
+
+<style>
+@keyframes drift-leaf {
+  0%,100% { transform: rotate(-10deg) translateY(0); }
+  50% { transform: rotate(10deg) translateY(-6px); }
+}
+</style>
+
+<!-- ════════════════════════════════════════════════ -->
+<!--  BRAND STORY                                   -->
+<!-- ════════════════════════════════════════════════ -->
+<section class="story-section">
+  <div class="section-label">Brand Story</div>
+  <h2 class="story-heading">因為一杯茶，<br>開始了這段旅程</h2>
+
+  <div class="story-body">
+    <div class="story-text">
+      <p>
+        慢慢 MM 的起點，不是一間辦公室，也不是一份商業計劃書。<br>
+        它是一個普通的午後，一杯飄著百里香與香蜂草香氣的熱茶，還有一個疲憊但重新感到溫暖的身體。
+      </p>
+      <p>
+        我不是醫生，也不是藥草學家。我只是一個曾經被各種身體不適困擾、走了很多彎路的普通人。直到翻開《醫療靈媒》系列，才第一次感覺到：<strong>大自然早已備好了答案</strong>，只是我們離它太遠了。
+      </p>
+      <div class="pull-quote">
+        <p>「慢慢喝，慢慢感受，慢慢療癒。不是奇蹟，是每一天細小而真實的改變。」</p>
+      </div>
+      <p>
+        於是，我開始認真研讀食譜、親手沖泡、記錄感受。幾個月後，身體的回饋讓我決定：<strong>這份美好，值得被分享</strong>。不是為了賣茶，而是為了讓更多人知道——在忙亂的生活裡，還有一種方式叫做「對自己溫柔一點」。
+      </p>
+      <p>
+        「MM」代表 Medical Medium，也代表我們的核心信念：<strong>慢慢來，身體自有智慧</strong>。
+      </p>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">📖</div>
+        <div class="value-content">
+          <div class="value-title">以書為本</div>
+          <div class="value-desc">每一款茶飲皆源自《醫療靈媒》系列書籍的真實食譜，尊重原著的療癒哲學，不過度加工。</div>
+        </div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🌿</div>
+        <div class="value-content">
+          <div class="value-title">純粹草本</div>
+          <div class="value-desc">精選天然乾燥藥草，無添加劑、無人工香料、無多餘成分。只有自然，送到你的杯中。</div>
+        </div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🤍</div>
+        <div class="value-content">
+          <div class="value-title">分享而非販售</div>
+          <div class="value-desc">我們相信療癒是一種信息的傳遞。每包茶，都帶著「希望你也感受到這份好」的心意。</div>
+        </div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">⏳</div>
+        <div class="value-content">
+          <div class="value-title">慢的哲學</div>
+          <div class="value-desc">療癒需要時間。我們鼓勵你放慢節奏，在每一次沖泡中，給自己一段靜心的儀式。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════ -->
+<!--  PHILOSOPHY                                    -->
+<!-- ════════════════════════════════════════════════ -->
+<section class="philosophy">
+  <div class="philosophy-inner">
+    <div class="philosophy-zh">慢慢，是一種選擇。<br>也是對自己最深的溫柔。</div>
+    <div class="philosophy-en">Slow is a choice. The deepest kindness to yourself.</div>
+    <p class="philosophy-body">
+      在這個什麼都要快的時代，我們選擇做一個例外。<br>
+      我們相信，一杯用心泡的草本茶，不只是飲料，<br>
+      它是一段對話——你與你身體之間，沉默而真摯的對話。<br>
+      <br>
+      醫療靈媒告訴我們：食物是訊息，藥草是信使。<br>
+      慢慢 MM 的使命，是把這份訊息，溫柔地傳到每個需要的人手中。
+    </p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════ -->
+<!--  HERBS SHOWCASE                                -->
+<!-- ════════════════════════════════════════════════ -->
+<section class="herbs-section">
+  <div class="section-label">Our Ingredients</div>
+  <h2 class="story-heading">每一片葉，<br>都有它的使命</h2>
+  <div class="herbs-grid">
+    <div class="herb-card">
+      <span class="herb-card-emoji">🌿</span>
+      <div class="herb-card-zh">百里香</div>
+      <div class="herb-card-en">Thyme</div>
+      <div class="herb-card-line"></div>
+      <p class="herb-card-desc">強效抗病毒草本，能深入甲狀腺殺滅病毒，幫助身體重奪自我控制的能力。</p>
+    </div>
+    <div class="herb-card">
+      <span class="herb-card-emoji">🌱</span>
+      <div class="herb-card-zh">茴香</div>
+      <div class="herb-card-en">Fennel</div>
+      <div class="herb-card-line"></div>
+      <p class="herb-card-desc">溫和的天然消炎植物，協助平衡甲狀腺荷爾蒙分泌，舒緩身體急性不適。</p>
+    </div>
+    <div class="herb-card">
+      <span class="herb-card-emoji">🍋</span>
+      <div class="herb-card-zh">檸檬香蜂草</div>
+      <div class="herb-card-en">Lemon Balm</div>
+      <div class="herb-card-line"></div>
+      <p class="herb-card-desc">味道溫柔、效用深遠。增強淋巴球、抑制結節、保護肝脾，同時令心情平靜。</p>
+    </div>
+    <div class="herb-card">
+      <span class="herb-card-emoji">🍯</span>
+      <div class="herb-card-zh">生蜂蜜</div>
+      <div class="herb-card-en">Raw Honey</div>
+      <div class="herb-card-line"></div>
+      <p class="herb-card-desc">甲狀腺最佳的天然燃料，其鋅含量同時具備抗病毒功能，甜蜜而有力。</p>
+    </div>
+    <div class="herb-card">
+      <span class="herb-card-emoji">🌸</span>
+      <div class="herb-card-zh">玫瑰花</div>
+      <div class="herb-card-en">Rose</div>
+      <div class="herb-card-line"></div>
+      <p class="herb-card-desc">舒緩神經系統、溫養心氣。在療癒身體的同時，也撫慰那顆疲憊的心。</p>
+    </div>
+    <div class="herb-card">
+      <span class="herb-card-emoji">🫚</span>
+      <div class="herb-card-zh">薑黃</div>
+      <div class="herb-card-en">Turmeric</div>
+      <div class="herb-card-line"></div>
+      <p class="herb-card-desc">大地的消炎精靈，協助肝臟排毒、降低全身慢性發炎，讓身體重回清爽狀態。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════ -->
+<!--  PRODUCT SHOWCASE — 15 款療癒茶               -->
+<!-- ════════════════════════════════════════════════ -->
+<style>
+/* ── PRODUCTS SECTION ── */
+.products-section {
+  background: linear-gradient(170deg, var(--parchment) 0%, #eef5e8 50%, var(--cream) 100%);
+  padding: 80px 0 100px;
+  position: relative;
+  overflow: hidden;
+}
+.products-section::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(168,197,160,0.1) 0%, transparent 70%);
+  top: -200px; right: -200px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.products-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ── Category tabs ── */
+.cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 36px 0 44px;
+}
+.cat-tab {
+  padding: 7px 18px;
+  border-radius: 30px;
+  border: 1.5px solid rgba(107,143,113,0.4);
+  background: rgba(255,255,255,0.6);
+  font-size: 12px;
+  color: var(--sage);
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.25s;
+  font-family: 'Noto Serif TC', serif;
+}
+.cat-tab:hover, .cat-tab.active {
+  background: var(--moss);
+  border-color: var(--moss);
+  color: #d8f3dc;
+}
+
+/* ── Product grid ── */
+.prd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* ── Product card ── */
+.prd-card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.92), rgba(236,248,232,0.75));
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow:
+    0 8px 32px rgba(61,90,62,0.08),
+    0 0 0 1.5px rgba(168,197,160,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.95);
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.prd-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 20px 56px rgba(61,90,62,0.14),
+    0 0 0 2px rgba(107,143,113,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.95);
+}
+
+/* Card visual top area */
+.prd-visual {
+  height: 160px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.prd-visual-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--vis-bg, linear-gradient(135deg,#e8f5e0,#d0eccc));
+}
+.prd-emoji-main {
+  font-size: 64px;
+  position: relative;
+  z-index: 3;
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,0.18));
+  animation: prd-float 4s ease-in-out infinite;
+}
+@keyframes prd-float {
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+.prd-emoji-side {
+  position: absolute;
+  font-size: 28px;
+  z-index: 2;
+  opacity: 0.7;
+  animation: prd-float 5s ease-in-out infinite;
+}
+.prd-emoji-side:nth-child(2){top:14px;left:18px;animation-delay:0.5s;}
+.prd-emoji-side:nth-child(3){top:20px;right:16px;animation-delay:1.2s;}
+.prd-emoji-side:nth-child(4){bottom:16px;left:22px;animation-delay:0.8s;}
+
+/* Steam on card */
+.prd-steam {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 4;
+}
+.prd-steam span {
+  display: block;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to top, rgba(168,197,160,0.7), transparent);
+  animation: prd-steam 2.8s ease-in-out infinite;
+}
+.prd-steam span:nth-child(1){height:28px;animation-delay:0s;}
+.prd-steam span:nth-child(2){height:38px;animation-delay:0.5s;}
+.prd-steam span:nth-child(3){height:24px;animation-delay:1s;}
+@keyframes prd-steam {
+  0%{transform:translateY(0)scaleX(1);opacity:.8;}
+  50%{transform:translateY(-12px)scaleX(1.5);opacity:.4;}
+  100%{transform:translateY(-24px)scaleX(.7);opacity:0;}
+}
+
+/* Number badge */
+.prd-num {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--moss);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 5;
+}
+
+/* Source badge */
+.prd-src-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: linear-gradient(135deg, var(--honey), var(--gold));
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+  z-index: 5;
+  box-shadow: 0 2px 8px rgba(201,168,76,0.35);
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Card body */
+.prd-body {
+  padding: 20px 22px 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.prd-name {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 28px;
+  color: var(--moss);
+  margin-bottom: 2px;
+  line-height: 1.1;
+}
+.prd-name-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 11px;
+  color: var(--sage);
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+.prd-divider {
+  width: 36px; height: 2px;
+  background: linear-gradient(to right, var(--sage), var(--mint));
+  border-radius: 1px;
+  margin-bottom: 14px;
+}
+
+/* Ingredients pills */
+.prd-ingr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.ingr-pill {
+  background: rgba(107,143,113,0.12);
+  border: 1px solid rgba(107,143,113,0.25);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 11px;
+  color: var(--moss);
+  font-weight: 500;
+}
+
+/* Benefits list */
+.prd-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  flex: 1;
+}
+.prd-ben {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12px;
+  color: #2d3a2e;
+  font-weight: 300;
+  line-height: 1.6;
+}
+.prd-ben-dot {
+  width: 5px; height: 5px;
+  background: var(--mint);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+/* Brew tip strip */
+.prd-brew {
+  background: linear-gradient(135deg,rgba(61,90,62,0.06),rgba(107,143,113,0.08));
+  border-left: 3px solid var(--sage);
+  border-radius: 0 10px 10px 0;
+  padding: 10px 12px;
+  font-size: 11.5px;
+  color: #2d3a2e;
+  line-height: 1.65;
+  font-weight: 300;
+  margin-top: auto;
+}
+.prd-brew strong { color: var(--moss); }
+
+/* Weight / weight info */
+.prd-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.prd-meta-chip {
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 8px;
+  padding: 3px 9px;
+  font-size: 10.5px;
+  color: #6b5a20;
+  font-weight: 500;
+}
+</style>
+
+<section class="products-section">
+  <div class="products-inner">
+    <div class="section-label">Our Products</div>
+    <h2 class="story-heading">每一包，都是一段療癒儀式</h2>
+    <p style="font-size:15px;color:var(--sage);line-height:2;font-weight:300;margin-top:-20px;margin-bottom:8px;">
+      慢慢 MM 共有 15 款草本療癒茶，每一款皆源自《醫療靈媒》系列書籍的真實食譜，<br>用最純粹的藥草，為你的身體帶來溫柔而真實的改變。
+    </p>
+
+    <div class="prd-grid">
+
+      <!-- 01 檸檬香蜂草茶 -->
+      <div class="prd-card">
+        <div class="prd-visual">
+          <div class="prd-visual-bg" style="--vis-bg:linear-gradient(135deg,#e8f7e0,#cfedc8);background:linear-gradient(135deg,#e8f7e0,#cfedc8);"></div>
+          <span class="prd-emoji-side">🌿</span>
+          <span class="prd-emoji-side">🍯</span>
+          <div class="prd-emoji-main">🍋</div>
+          <div class="prd-steam"><span></span><span></span><span></span></div>
+          <div class="prd-num">01</div>
+          <div class="prd-src-badge">3:6:9排毒<br>P.40</div>
+        </div>
+        <div class="prd-body">
+          <div class="prd-name">檸檬香蜂草茶</div>
+          <div class="prd-name-en">Lemon Balm Tea</div>
+          <div class="prd-divider"></div>
+          <div class="prd-ingr">
+            <span class="ingr-pill">檸檬香蜂草</span>
+            <span class="ingr-pill">生蜂蜜（選）</span>
+          </div>
+          <div class="prd-benefits">
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>殺死體內的病毒和其他病原體</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>鎮定肝臟神經，讓它較不痙攣、激動</span></div>
+          </div>
+          <div class="prd-brew">⏱ 請浸泡 <strong>10～15 分鐘</strong>，才能接收到足夠的療癒效益</div>
+        </div>
+      </div>
+
+      <!-- 02 百里香茶 -->
+      <div class="prd-card">
+        <div class="prd-visual">
+          <div class="prd-visual-bg" style="background:linear-gradient(135deg,#e2f0e4,#c8e8cc);"></div>
+          <span class="prd-emoji-side">🍋</span>
+          <span class="prd-emoji-side">🍯</span>
+          <div class="prd-emoji-main">🌿</div>
+          <div class="prd-steam"><span></span><span></span><span></span></div>
+          <div class="prd-num">02</div>
+          <div class="prd-src-badge">守護大腦<br>P.12</div>
+        </div>
+        <div class="prd-body">
+          <div class="prd-name">百里香茶</div>
+          <div class="prd-name-en">Thyme Tea</div>
+          <div class="prd-divider"></div>
+          <div class="prd-ingr">
+            <span class="ingr-pill">新鮮／乾燥百里香</span>
+            <span class="ingr-pill">檸檬汁（選）</span>
+            <span class="ingr-pill">生蜂蜜（選）</span>
+          </div>
+          <div class="prd-benefits">
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>強力抗病毒，可納入每日日常飲品</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>深入甲狀腺殺滅病毒，幫助恢復控制</span></div>
+          </div>
+          <div class="prd-brew">🌿 新鮮或乾燥百里香皆可，每日飲用效果更佳</div>
+        </div>
+      </div>
+
+      <!-- 03 紅花苜蓿洋甘菊茶 -->
+      <div class="prd-card">
+        <div class="prd-visual">
+          <div class="prd-visual-bg" style="background:linear-gradient(135deg,#f0e8f5,#e2d0ed);"></div>
+          <span class="prd-emoji-side">🌸</span>
+          <span class="prd-emoji-side">💜</span>
+          <div class="prd-emoji-main">🌺</div>
+          <div class="prd-steam"><span></span><span></span><span></span></div>
+          <div class="prd-num">03</div>
+          <div class="prd-src-badge">改變生命<br>P.310</div>
+        </div>
+        <div class="prd-body">
+          <div class="prd-name">紅花苜蓿洋甘菊茶</div>
+          <div class="prd-name-en">Red Clover Chamomile Tea</div>
+          <div class="prd-divider"></div>
+          <div class="prd-ingr">
+            <span class="ingr-pill">紅花苜蓿</span>
+            <span class="ingr-pill">洋甘菊</span>
+            <span class="ingr-pill">薰衣草</span>
+          </div>
+          <div class="prd-benefits">
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>最強淋巴支持藥草，淨化淋巴液體</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>終極血液打造者，對抗任何血液問題</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>分解堆積脂肪，終極減重驅動者</span></div>
+          </div>
+          <div class="prd-brew">🌙 淨化期間傍晚飲用，療癒特性會整晚運作至隔天早上</div>
+        </div>
+      </div>
+
+      <!-- 04 覆盆莓葉茶 -->
+      <div class="prd-card">
+        <div class="prd-visual">
+          <div class="prd-visual-bg" style="background:linear-gradient(135deg,#fce8e8,#f5c8cc);"></div>
+          <span class="prd-emoji-side">🌸</span>
+          <span class="prd-emoji-side">🫐</span>
+          <div class="prd-emoji-main">🍓</div>
+          <div class="prd-steam"><span></span><span></span><span></span></div>
+          <div class="prd-num">04</div>
+          <div class="prd-src-badge">改變生命<br>P.264</div>
+        </div>
+        <div class="prd-body">
+          <div class="prd-name">覆盆莓葉茶</div>
+          <div class="prd-name-en">Raspberry Leaf Tea</div>
+          <div class="prd-divider"></div>
+          <div class="prd-ingr">
+            <span class="ingr-pill">覆盆莓葉</span>
+            <span class="ingr-pill">小豆蔻莢</span>
+            <span class="ingr-pill">玫瑰花瓣／花苞</span>
+          </div>
+          <div class="prd-benefits">
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>針對不孕備孕，幫助預防流產</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>產後疲憊＆產後憂鬱的秘密武器</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>強化母奶維生素礦物質，幫助長頭髮</span></div>
+          </div>
+          <div class="prd-brew">❤️ 缺鐵者、備孕媽媽、產後女性的最佳日常茶飲</div>
+        </div>
+      </div>
+
+      <!-- 05 三香茶 -->
+      <div class="prd-card">
+        <div class="prd-visual">
+          <div class="prd-visual-bg" style="background:linear-gradient(135deg,#e4f2e0,#c5e0be);"></div>
+          <span class="prd-emoji-side">🌱</span>
+          <span class="prd-emoji-side">🍯</span>
+          <div class="prd-emoji-main">🌿</div>
+          <div class="prd-steam"><span></span><span></span><span></span></div>
+          <div class="prd-num">05</div>
+          <div class="prd-src-badge">甲狀腺揭密<br>P.268</div>
+        </div>
+        <div class="prd-body">
+          <div class="prd-name">三香茶</div>
+          <div class="prd-name-en">Thyroid Healing Tea</div>
+          <div class="prd-divider"></div>
+          <div class="prd-ingr">
+            <span class="ingr-pill">百里香</span>
+            <span class="ingr-pill">茴香籽</span>
+            <span class="ingr-pill">檸檬香蜂草</span>
+            <span class="ingr-pill">生蜂蜜（選）</span>
+          </div>
+          <div class="prd-benefits">
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>甲狀腺療癒茶，三草本協同抗病毒</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>茴香籽舒緩甲狀腺急性復發發炎</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>百里香＆香蜂草新鮮或乾燥皆可</span></div>
+          </div>
+          <div class="prd-brew">🌿 三種藥草的力量合一，甲狀腺日常守護首選</div>
+        </div>
+      </div>
+
+      <!-- 06 四味茶 -->
+      <div class="prd-card">
+        <div class="prd-visual">
+          <div class="prd-visual-bg" style="background:linear-gradient(135deg,#f5f0e0,#ede0c0);"></div>
+          <span class="prd-emoji-side">🌱</span>
+          <span class="prd-emoji-side">🍵</span>
+          <div class="prd-emoji-main">🫚</div>
+          <div class="prd-steam"><span></span><span></span><span></span></div>
+          <div class="prd-num">06</div>
+          <div class="prd-src-badge">搶救肝臟<br>P.522</div>
+        </div>
+        <div class="prd-body">
+          <div class="prd-name">四味茶</div>
+          <div class="prd-name-en">Liver Rescue Tea</div>
+          <div class="prd-divider"></div>
+          <div class="prd-ingr">
+            <span class="ingr-pill">乾燥牛蒡根</span>
+            <span class="ingr-pill">乾燥紅花苜蓿</span>
+            <span class="ingr-pill">乾燥蒲公英</span>
+            <span class="ingr-pill">乾燥蕁麻葉</span>
+            <span class="ingr-pill">生蜂蜜（選）</span>
+          </div>
+          <div class="prd-benefits">
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>救肝茶，溫和適合任何人攝取</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>四草本協同護肝、淨化、造血</span></div>
+          </div>
+          <div class="prd-brew">☀️ 可早上泡一批，放冰箱喝一整天，方便又有效</div>
+        </div>
+      </div>
+
+      <!-- 07 薄荷生薑蕁麻葉茶 -->
+      <div class="prd-card">
+        <div class="prd-visual">
+          <div class="prd-visual-bg" style="background:linear-gradient(135deg,#e0f5f0,#b8e8d8);"></div>
+          <span class="prd-emoji-side">🫚</span>
+          <span class="prd-emoji-side">🌱</span>
+          <div class="prd-emoji-main">🫙</div>
+          <div class="prd-steam"><span></span><span></span><span></span></div>
+          <div class="prd-num">07</div>
+          <div class="prd-src-badge">改變生命<br>P.302</div>
+        </div>
+        <div class="prd-body">
+          <div class="prd-name">薄荷生薑蕁麻葉茶</div>
+          <div class="prd-name-en">Nettle Mint Ginger Tea</div>
+          <div class="prd-divider"></div>
+          <div class="prd-ingr">
+            <span class="ingr-pill">蕁麻葉</span>
+            <span class="ingr-pill">新鮮薄荷</span>
+            <span class="ingr-pill">生薑</span>
+          </div>
+          <div class="prd-benefits">
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>女性荷爾蒙製造＆腎上腺疲勞救星</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>提高卵子生產，助眠冥想更定心</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>蚊蟲叮咬、燙傷可沾茶濕敷外用</span></div>
+          </div>
+          <div class="prd-brew">🌙 下午飲用讓蕁麻葉的效果最強</div>
+        </div>
+      </div>
+
+      <!-- 08 蒲公英甘草茶 -->
+      <div class="prd-card">
+        <div class="prd-visual">
+          <div class="prd-visual-bg" style="background:linear-gradient(135deg,#fdf5e0,#f5e0a8);"></div>
+          <span class="prd-emoji-side">🌼</span>
+          <span class="prd-emoji-side">🌿</span>
+          <div class="prd-emoji-main">🌻</div>
+          <div class="prd-steam"><span></span><span></span><span></span></div>
+          <div class="prd-num">08</div>
+          <div class="prd-src-badge">改變生命<br>P.296·252</div>
+        </div>
+        <div class="prd-body">
+          <div class="prd-name">蒲公英甘草茶</div>
+          <div class="prd-name-en">Dandelion Licorice Tea</div>
+          <div class="prd-divider"></div>
+          <div class="prd-meta">
+            <span class="prd-meta-chip">有機蒲公英＋甘草</span>
+            <span class="prd-meta-chip">3g／包</span>
+          </div>
+          <div class="prd-ingr">
+            <span class="ingr-pill">有機蒲公英</span>
+            <span class="ingr-pill">甘草</span>
+          </div>
+          <div class="prd-benefits">
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>淨化血液，維生素A·B群·鐵·鎂·葉綠素補給</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>預防幾乎任何疾病，對攝護腺效果尤佳</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>甘草根：對抗病毒爆發的終極武器</span></div>
+          </div>
+          <div class="prd-brew">💧 注入95°C熱水300ml，靜置10分鐘。放涼加生蜂蜜、檸檬汁成療癒活水</div>
+        </div>
+      </div>
+
+      <!-- 09 蕁麻葉茶 -->
+      <div class="prd-card">
+        <div class="prd-visual">
+          <div class="prd-visual-bg" style="background:linear-gradient(135deg,#e0ede4,#b8d8bc);"></div>
+          <span class="prd-emoji-side">🌱</span>
+          <span class="prd-emoji-side">💚</span>
+          <div class="prd-emoji-main">🍵</div>
+          <div class="prd-steam"><span></span><span></span><span></span></div>
+          <div class="prd-num">09</div>
+          <div class="prd-src-badge">有機草本</div>
+        </div>
+        <div class="prd-body">
+          <div class="prd-name">蕁麻葉茶</div>
+          <div class="prd-name-en">Nettle Leaf Tea</div>
+          <div class="prd-divider"></div>
+          <div class="prd-meta">
+            <span class="prd-meta-chip">有機蕁麻葉＋薄荷＋甘草</span>
+            <span class="prd-meta-chip">3g／包</span>
+          </div>
+          <div class="prd-ingr">
+            <span class="ingr-pill">有機蕁麻葉</span>
+            <span class="ingr-pill">薄荷</span>
+            <span class="ingr-pill">甘草</span>
+          </div>
+          <div class="prd-benefits">
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>抗過敏、利尿排毒、預防結石</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>促進頭髮與皮膚健康，補充豐富營養</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>薄荷提神、甘草潤肺止咳</span></div>
+          </div>
+          <div class="prd-brew">💧 注入95°C熱水300ml，靜置10分鐘，冷熱皆宜</div>
+        </div>
+      </div>
+
+      <!-- 10 香蜂草茶 -->
+      <div class="prd-card">
+        <div class="prd-visual">
+          <div class="prd-visual-bg" style="background:linear-gradient(135deg,#eef7e4,#d0ecb8);"></div>
+          <span class="prd-emoji-side">🍋</span>
+          <span class="prd-emoji-side">🌿</span>
+          <div class="prd-emoji-main">🫧</div>
+          <div class="prd-steam"><span></span><span></span><span></span></div>
+          <div class="prd-num">10</div>
+          <div class="prd-src-badge">3:6:9排毒<br>P.40</div>
+        </div>
+        <div class="prd-body">
+          <div class="prd-name">香蜂草茶</div>
+          <div class="prd-name-en">Melissa Tea</div>
+          <div class="prd-divider"></div>
+          <div class="prd-meta">
+            <span class="prd-meta-chip">有機香蜂草＋甜菊葉</span>
+            <span class="prd-meta-chip">3g／包</span>
+          </div>
+          <div class="prd-ingr">
+            <span class="ingr-pill">有機香蜂草</span>
+            <span class="ingr-pill">少量甜菊葉</span>
+          </div>
+          <div class="prd-benefits">
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>腸胃疼痛救星，放鬆神經助好眠</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>殺死體內病毒病原體，護肝</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>女性經期與更年期調節</span></div>
+          </div>
+          <div class="prd-brew">⏱ 浸泡 <strong>10～15分鐘</strong> 才能接收到完整療癒效益</div>
+        </div>
+      </div>
+
+      <!-- 11 德國洋甘菊茶 -->
+      <div class="prd-card">
+        <div class="prd-visual">
+          <div class="prd-visual-bg" style="background:linear-gradient(135deg,#fdf7e0,#f5e8a8);"></div>
+          <span class="prd-emoji-side">🌼</span>
+          <span class="prd-emoji-side">🌿</span>
+          <div class="prd-emoji-main">🌼</div>
+          <div class="prd-steam"><span></span><span></span><span></span></div>
+          <div class="prd-num">11</div>
+          <div class="prd-src-badge">有機草本</div>
+        </div>
+        <div class="prd-body">
+          <div class="prd-name">德國洋甘菊茶</div>
+          <div class="prd-name-en">German Chamomile Tea</div>
+          <div class="prd-divider"></div>
+          <div class="prd-meta">
+            <span class="prd-meta-chip">有機洋甘菊＋百里香＋甜菊葉</span>
+            <span class="prd-meta-chip">3g／包</span>
+          </div>
+          <div class="prd-ingr">
+            <span class="ingr-pill">有機洋甘菊</span>
+            <span class="ingr-pill">百里香</span>
+            <span class="ingr-pill">少量甜菊葉</span>
+          </div>
+          <div class="prd-benefits">
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>安神助眠，改善睡眠品質</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>緩解腸胃脹氣、鎮靜肌膚敏感</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>百里香守護呼吸道，增強免疫力</span></div>
+          </div>
+          <div class="prd-brew">💧 注入95°C熱水300ml，靜置10分鐘，冷熱皆宜</div>
+        </div>
+      </div>
+
+      <!-- 12 有機玫瑰茶 -->
+      <div class="prd-card">
+        <div class="prd-visual">
+          <div class="prd-visual-bg" style="background:linear-gradient(135deg,#fce8ec,#f5c0cc);"></div>
+          <span class="prd-emoji-side">🌹</span>
+          <span class="prd-emoji-side">💕</span>
+          <div class="prd-emoji-main">🌹</div>
+          <div class="prd-steam"><span></span><span></span><span></span></div>
+          <div class="prd-num">12</div>
+          <div class="prd-src-badge">有機草本</div>
+        </div>
+        <div class="prd-body">
+          <div class="prd-name">有機玫瑰茶</div>
+          <div class="prd-name-en">Organic Rose Tea</div>
+          <div class="prd-divider"></div>
+          <div class="prd-meta">
+            <span class="prd-meta-chip">有機玫瑰花瓣</span>
+            <span class="prd-meta-chip">2g／包</span>
+          </div>
+          <div class="prd-ingr">
+            <span class="ingr-pill">有機玫瑰花瓣</span>
+          </div>
+          <div class="prd-benefits">
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>理氣解鬱、活血調經、養顏美容</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>舒緩情緒、改善經痛與消化問題</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>促進循環，助肌膚白皙透亮</span></div>
+          </div>
+          <div class="prd-brew">⚠️ 孕婦及經血量大者需謹慎使用</div>
+        </div>
+      </div>
+
+      <!-- 13 紅花苜蓿茶 -->
+      <div class="prd-card">
+        <div class="prd-visual">
+          <div class="prd-visual-bg" style="background:linear-gradient(135deg,#ede0f5,#d8b8ed);"></div>
+          <span class="prd-emoji-side">🌸</span>
+          <span class="prd-emoji-side">🌼</span>
+          <div class="prd-emoji-main">🌺</div>
+          <div class="prd-steam"><span></span><span></span><span></span></div>
+          <div class="prd-num">13</div>
+          <div class="prd-src-badge">改變生命<br>P.310</div>
+        </div>
+        <div class="prd-body">
+          <div class="prd-name">紅花苜蓿茶</div>
+          <div class="prd-name-en">Red Clover Tea</div>
+          <div class="prd-divider"></div>
+          <div class="prd-meta">
+            <span class="prd-meta-chip">有機紅花苜蓿＋洋甘菊＋薰衣草</span>
+            <span class="prd-meta-chip">3g／包</span>
+          </div>
+          <div class="prd-ingr">
+            <span class="ingr-pill">有機紅花苜蓿</span>
+            <span class="ingr-pill">洋甘菊</span>
+            <span class="ingr-pill">薰衣草</span>
+          </div>
+          <div class="prd-benefits">
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>最強淋巴系統支持，淨化淋巴液體</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>終極造血，分解脂肪，助減重</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>傍晚飲用，整晚淨化持續到隔天早上</span></div>
+          </div>
+          <div class="prd-brew">💧 注入95°C熱水300ml，靜置10分鐘，冷熱皆宜</div>
+        </div>
+      </div>
+
+      <!-- 14 覆盆莓葉茶（包裝版） -->
+      <div class="prd-card">
+        <div class="prd-visual">
+          <div class="prd-visual-bg" style="background:linear-gradient(135deg,#fde8ec,#f5b8c8);"></div>
+          <span class="prd-emoji-side">🫐</span>
+          <span class="prd-emoji-side">🌸</span>
+          <div class="prd-emoji-main">🍓</div>
+          <div class="prd-steam"><span></span><span></span><span></span></div>
+          <div class="prd-num">14</div>
+          <div class="prd-src-badge">改變生命<br>P.264</div>
+        </div>
+        <div class="prd-body">
+          <div class="prd-name">覆盆莓葉茶</div>
+          <div class="prd-name-en">Raspberry Leaf Tea</div>
+          <div class="prd-divider"></div>
+          <div class="prd-meta">
+            <span class="prd-meta-chip">有機覆盆莓葉＋小豆蔻莢＋玫瑰花瓣</span>
+            <span class="prd-meta-chip">3g／包</span>
+          </div>
+          <div class="prd-ingr">
+            <span class="ingr-pill">有機覆盆莓葉</span>
+            <span class="ingr-pill">小豆蔻莢</span>
+            <span class="ingr-pill">玫瑰花瓣</span>
+          </div>
+          <div class="prd-benefits">
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>備孕不孕、預防流產的天然守護</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>產後憂鬱＆疲憊的秘密武器</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>補鐵、長頭髮，強化母奶營養</span></div>
+          </div>
+          <div class="prd-brew">💧 注入95°C熱水300ml，靜置10分鐘，冷熱皆宜</div>
+        </div>
+      </div>
+
+      <!-- 15 玫瑰果紅花苜蓿茶 -->
+      <div class="prd-card" style="border: 2px solid rgba(201,168,76,0.5);">
+        <div class="prd-visual">
+          <div class="prd-visual-bg" style="background:linear-gradient(135deg,#fde8dc,#f5c0a0);"></div>
+          <span class="prd-emoji-side">🌺</span>
+          <span class="prd-emoji-side">♻️</span>
+          <div class="prd-emoji-main">🌹</div>
+          <div class="prd-steam"><span></span><span></span><span></span></div>
+          <div class="prd-num">15</div>
+          <div class="prd-src-badge">改變生命<br>P.308·312</div>
+        </div>
+        <div class="prd-body">
+          <div class="prd-name">玫瑰果紅花苜蓿茶</div>
+          <div class="prd-name-en">Rosehip Red Clover Tea</div>
+          <div class="prd-divider"></div>
+          <div class="prd-meta">
+            <span class="prd-meta-chip">有機玫瑰果＋紅花苜蓿</span>
+            <span class="prd-meta-chip">4g／包</span>
+            <span class="prd-meta-chip">♻️ 環保有機棉袋</span>
+          </div>
+          <div class="prd-ingr">
+            <span class="ingr-pill">有機玫瑰果</span>
+            <span class="ingr-pill">紅花苜蓿</span>
+          </div>
+          <div class="prd-benefits">
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>最高生物利用性維生素C，人體最易吸收</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>紅花苜蓿：最強淋巴淨化，有效對抗癌症</span></div>
+            <div class="prd-ben"><span class="prd-ben-dot"></span><span>終極造血良方，可納入每日抗病毒飲</span></div>
+          </div>
+          <div class="prd-brew">💧 注入95°C熱水300ml，靜置10分鐘。放涼加生蜂蜜·檸檬汁成療癒活水</div>
+        </div>
+      </div>
+
+    </div><!-- .prd-grid -->
+
+    <!-- Universal brew note -->
+    <div style="margin-top:48px;background:linear-gradient(135deg,rgba(61,90,62,0.06),rgba(107,143,113,0.09));border-radius:20px;padding:28px 32px;display:flex;align-items:flex-start;gap:16px;">
+      <span style="font-size:28px;flex-shrink:0;">💧</span>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:3px;margin-bottom:6px;">通用沖泡說明</div>
+        <div style="font-size:14px;color:#2d3a2e;line-height:1.9;font-weight:300;">
+          注入 <strong>95°C 熱水 300ml</strong>，靜置 <strong>10 分鐘</strong>後即可飲用。<br>
+          冷熱飲用皆美味，上班出遊隨行的好伴侶。<br>
+          放涼後加入 <strong>生蜂蜜、檸檬汁</strong>，即成日常療癒活水。
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════ -->
+<!--  PROMISE                                       -->
+<!-- ════════════════════════════════════════════════ -->
+<section class="promise">
+  <div class="promise-inner">
+    <div class="section-label" style="justify-content:center;">Our Promise</div>
+    <h2 class="story-heading" style="text-align:center;">給你的承諾</h2>
+    <p class="promise-body">
+      慢慢 MM 不會告訴你這是靈丹妙藥。<br>
+      我們只是誠實地分享：<strong>我喝了，我覺得好了一點</strong>。<br>
+      我們相信真正的療癒，來自日復一日的溫柔積累。<br>
+      <br>
+      每一包茶，都是我們親自研讀食譜、選料沖泡後，<br>
+      確認值得分享，才送到你手中的。<br>
+      <br>
+      希望你也能找到屬於自己的那杯茶，<br>
+      <strong>慢慢喝，慢慢感受，慢慢好起來。</strong>
+    </p>
+    <div class="promise-sig">慢慢 MM</div>
+    <div class="promise-sig-sub">Slow · Medium · Heal</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand">慢慢 MM</div>
+  <div>草本療癒茶 · 醫療靈媒系列</div>
+  <div>© 2025 慢慢 MM. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
